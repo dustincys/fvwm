@@ -106,7 +106,7 @@ FvwmCommand -i 0 foobar
 will return,
 .EX
 [fvwm][executeModule]: <<ERROR>> No such module
-\'foobar\' in ModulePath '/usr/lib/X11/fvwm'
+\&'foobar' in ModulePath '/usr/lib/X11/fvwm'
 .EE
 
 Note that Fvwm doesn't return any error messages in
@@ -239,7 +239,7 @@ The below will iconify new windows when opened.
 Fvwm -mi3 | perl -ne '
 $|=1;
 print "windowid $1 iconify\\n" if /^(0x\\S+) add/;
-\' > ~/\.FvwmCommandC
+\&' > ~/\.FvwmCommandC
 .EE
 .IP "\fI-r\fR"
 Waits for a reply before it exits.
@@ -280,33 +280,6 @@ Waits for <time> micro seconds for a message.
 FvwmCommand exits if no information or error is returned in a fixed amount of
 time period unless option -m is used.
 The default is 500 ms. This option overrides this default value.
-
-.SH WRAPPER
-.sp
-.sp
-FvwmCommand.sh has bourne shell function definitions
-to keep the syntax similar to fvwm configuration file.
-This file is to be sourced:
-.EX
-\&. FvwmCommand.sh
-.br
-DesktopSize 5x5
-.EE
-.br
-FvwmCommand.pm is for perl in order
-to keep the syntax similar to fvwm configuration file.
-Commas can be used to separate fvwm commands' arguments.
-.EX
-use FvwmCommand;
-if( $ARGV[0] eq 'home' ) {
-    Desk 0,0; GotoPage '1 1';
-}elsif( $ARGV[0] eq 'jump' ) {
-    Desk "0 2"; GotoPage 0, 1;
-}
-.EE
-Although arguments in FvwmCommand are not case sensitive as fvwm,
-the functions defined in FvwmCommand.sh and FvwmCommand.pl are case sensitive.
-
 
 .SH ERRORS
 If the following error message show up, it is most likely that FvwmCommandS

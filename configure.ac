@@ -3,7 +3,7 @@ dnl
 AC_PREREQ(2.60)
 
 dnl should be "yes" only within the released distribution
-ISRELEASED="no"
+ISRELEASED="yes"
 if test $ISRELEASED = "no"; then
 	RELDATELONG=""
 	RELDATESHORT=""
@@ -26,9 +26,9 @@ VERSIONINFO=""
 dnl date of the released version (please zero pad the day in the last 2 dates)
 dnl for example: "4 February 2003", "04 Feb 2003", "2003-02-04"
 dnl date format strings: "%e %B %Y", "%d-%b-%Y", "%Y-%m-%d"
-RELDATELONG="06 November 2016"
-RELDATESHORT="06-Nov-2016"
-RELDATENUM="2016-11-06"
+RELDATELONG="19 October 2022"
+RELDATESHORT="19-Oct-2022"
+RELDATENUM="2022-10-19"
 
 # constant variable settings
 FVWMNAMELONG="F? Virtual Window Manager"
@@ -281,7 +281,7 @@ esac
 # unfortunately, we need pkg-config for the detection of certain libs:
 # - version of fontconfig without fontconfig-config
 # - version of fribidi without fribidi-config
-AM_CHECK_PKG_CONFIG
+PKG_PROG_PKG_CONFIG
 
 
 # Building man pages & HTML documentation (from XML source).
@@ -374,8 +374,8 @@ problem_mandoc=""
 AC_CHECK_PROG(XSLTPROC, xsltproc, xsltproc, "")
 
 AC_ARG_ENABLE(mandoc,
-  AS_HELP_STRING([--disable-mandoc],
-    [disable generation of man pages]),
+  AS_HELP_STRING([--enable-mandoc],
+    [enable generation of man pages]),
   [ if test x"$enableval" = xyes; then
 		with_mandoc="yes, check"
 	else
@@ -879,7 +879,7 @@ AC_ARG_ENABLE(rsvg,
 )
 if test ! x"$with_rsvg" = xno; then
    with_rsvg=no
-   if test ! x"$PKG_CONFIG" = xno ; then
+   if test ! x"$PKG_CONFIG" = x ; then
       AC_MSG_CHECKING(for librsvg - version >= $rsvg_min_version)
       if $PKG_CONFIG --exists librsvg-2.0 ; then
          if $PKG_CONFIG --exists "librsvg-2.0 >= $rsvg_min_version" ; then
@@ -1163,7 +1163,7 @@ if test ! x"$with_bidi" = xno; then
     AS_HELP_STRING([--with-fribidi-bindir=DIR],
       [directory of fribidi-config if not in PATH]),
     FRIBIDI_BINDIR="$withval", FRIBIDI_BINDIR=".")
-  if test ! x"$PKG_CONFIG" = xno && $PKG_CONFIG --exists "fribidi >= $fribidi_min_version"; then
+  if test ! x"$PKG_CONFIG" = x && $PKG_CONFIG --exists "fribidi >= $fribidi_min_version"; then
     FRIBIDI_CONFIG="$PKG_CONFIG fribidi"
   else
     AC_PATH_PROG(FRIBIDI_CONFIG, fribidi-config,, [$FRIBIDI_BINDIR:$PATH])
@@ -1274,7 +1274,7 @@ AC_SUBST(FVWMTASKBAR_DOMAIN)
 AC_SUBST(FVWMSCRIPT_DOMAIN)
 AC_SUBST(ALL_DOMAINS)
 
-LOCALEDIR='${datadir}'"/locale"
+LOCALEDIR="$FVWM_DATADIR/locale"
 with_gettext="yes"
 problem_gettext=""
 
@@ -1622,9 +1622,6 @@ AC_SUBST(with_xpm)
 dnl with autoconf <2.60 this is needed
 AC_SUBST(datarootdir)
 AC_SUBST(docdir)
-
-LOCAL_BUGADDR=${FVWM_BUGADDR-${USER-${LOGNAME-`whoami`}}}
-AC_SUBST(LOCAL_BUGADDR)
 
 AC_OUTPUT(
 	Makefile
