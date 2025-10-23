@@ -29,7 +29,7 @@
 #
 # The following is used in various menus and also sets the terminal
 # that FvwmConsole uses. Change this to your terminal of choice
-InfoStoreAdd terminal xterm
+InfoStoreAdd terminal x-terminal-emulator
 
 ###########
 # 1: Functions
@@ -64,8 +64,8 @@ AddToFunc   StartFunction
 DestroyFunc InitBackground
 AddToFunc InitBackground
 + I Test (f $[FVWM_USERDIR]/.BGdefault) \
-    Exec exec fvwm-root $[FVWM_USERDIR]/.BGdefault
-+ I TestRc (NoMatch) Exec exec fvwm-root \
+    Exec exec fvwm2-root $[FVWM_USERDIR]/.BGdefault
++ I TestRc (NoMatch) Exec exec fvwm2-root \
     $[FVWM_DATADIR]/default-config/images/background/bg1.png
 
 # Mouse Bindings Functions
@@ -103,12 +103,12 @@ AddToFunc   ViewManPage
 DestroyFunc SetBG
 AddToFunc   SetBG
 + I Test (f $[FVWM_USERDIR]/images/background/$0) \
-    Exec exec fvwm-root $[FVWM_USERDIR]/images/background/$0
+    Exec exec fvwm2-root $[FVWM_USERDIR]/images/background/$0
 + I TestRc (Match) Exec exec ln -fs images/background/$0 \
     $[FVWM_USERDIR]/.BGdefault
 + I TestRc (Match) Break
 + I Test (!f $[FVWM_DATADIR]/default-config/images/background/$0) Break
-+ I Exec exec fvwm-root $[FVWM_DATADIR]/default-config/images/background/$0
++ I Exec exec fvwm2-root $[FVWM_DATADIR]/default-config/images/background/$0
 + I Exec exec ln -fs $[FVWM_DATADIR]/default-config/images/background/$0 \
     $[FVWM_USERDIR]/.BGdefault
 
@@ -301,7 +301,7 @@ AddToMenu   MenuFvwmRoot "Fvwm" Title
 + "&Quit%icons/quit.png%" Module FvwmScript FvwmScript-ConfirmQuit
 
 # Generate XDGMenu
-PipeRead "fvwm-menu-desktop -e"
+PipeRead "fvwm2-menu-desktop -e"
 
 # Programs Menu
 #
@@ -409,30 +409,30 @@ AddToMenu   MenuSendToPage
 # Fvwm Man Pages (Help) Menu
 DestroyMenu MenuFvwmManPages
 AddToMenu   MenuFvwmManPages "Help" Title
-+ "fvwm"                ViewManPage fvwm
-+ "FvwmAnimate"         ViewManPage FvwmAnimate
-+ "FvwmAuto"            ViewManPage FvwmAuto
-+ "FvwmBacker"          ViewManPage FvwmBacker
-+ "FvwmBanner"          ViewManPage FvwmBanner
-+ "FvwmButtons"         ViewManPage FvwmButtons
-+ "FvwmCommand"         ViewManPage FvwmCommand
-+ "FvwmConsole"         ViewManPage FvwmConsole
-+ "FvwmEvent"           ViewManPage FvwmEvent
-+ "FvwmForm"            ViewManPage FvwmForm
-+ "FvwmIconMan"         ViewManPage FvwmIconMan
-+ "FvwmIdent"           ViewManPage FvwmIdent
-+ "FvwmPager"           ViewManPage FvwmPager
-+ "FvwmPerl"            ViewManPage FvwmPerl
-+ "FvwmProxy"           ViewManPage FvwmProxy
-+ "FvwmRearrange"       ViewManPage FvwmRearrange
-+ "FvwmScript"          ViewManPage FvwmScript
++ "fvwm2"                ViewManPage fvwm2
++ "FvwmAnimate"          ViewManPage Fvwm2Animate
++ "FvwmAuto"             ViewManPage Fvwm2Auto
++ "FvwmBacker"           ViewManPage Fvwm2Backer
++ "FvwmBanner"           ViewManPage Fvwm2Banner
++ "FvwmButtons"          ViewManPage Fvwm2Buttons
++ "FvwmCommand"          ViewManPage Fvwm2Command
++ "FvwmConsole"          ViewManPage Fvwm2Console
++ "FvwmEvent"            ViewManPage Fvwm2Event
++ "FvwmForm"             ViewManPage Fvwm2Form
++ "FvwmIconMan"          ViewManPage Fvwm2IconMan
++ "FvwmIdent"            ViewManPage Fvwm2Ident
++ "FvwmPager"            ViewManPage Fvwm2Pager
++ "FvwmPerl"             ViewManPage Fvwm2Perl
++ "FvwmProxy"            ViewManPage Fvwm2Proxy
++ "FvwmRearrange"        ViewManPage Fvwm2Rearrange
++ "FvwmScript"           ViewManPage Fvwm2Script
 + "" Nop
-+ "fvwm-root"	        ViewManPage fvwm-root
-+ "fvwm-menu-desktop"   ViewManPage fvwm-menu-desktop
-+ "fvwm-menu-directory" ViewManPage fvwm-menu-directory
-+ "fvwm-menu-headlines" ViewManPage fvwm-menu-headlines
-+ "fvwm-menu-xlock"     ViewManPage fvwm-menu-xlock
-+ "fvwm-config"         ViewManPage fvwm-config
++ "fvwm2-root"	         ViewManPage fvwm2-root
++ "fvwm2-menu-desktop"   ViewManPage fvwm2-menu-desktop
++ "fvwm2-menu-directory" ViewManPage fvwm2-menu-directory
++ "fvwm2-menu-headlines" ViewManPage fvwm2-menu-headlines
++ "fvwm2-menu-xlock"     ViewManPage fvwm2-menu-xlock
++ "fvwm2-config"         ViewManPage fvwm2-config
 
 #######
 # 5: Mouse and Key bindings
